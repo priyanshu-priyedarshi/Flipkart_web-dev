@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flipkart Clone</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f1f3f6;
+}
+
+.navbar{
+    width:100%;
+    background:white;
+    padding:14px 25px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid #ddd;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.left-nav{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.logo-card{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#ffe500;
+    padding:12px 25px;
+    border-radius:14px;
+    cursor:pointer;
+}
+
+.logo-card img{
+    width:32px;
+}
+
+.logo-card h2{
+    font-size:18px;
+    color:#1c41a7;
+}
+
+.small-card{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#f3f3f3;
+    padding:12px 24px;
+    border-radius:14px;
+    cursor:pointer;
+}
+
+.small-card img{
+    width:24px;
+}
+
+.small-card p{
+    font-weight:500;
+}
+
+.search-box{
+    flex:1;
+    margin:0 40px;
+}
+
+.search-box input{
+    width:100%;
+    padding:16px 22px;
+    border-radius:12px;
+    border:2px solid #2874f0;
+    outline:none;
+    font-size:16px;
+}
+
+.right-nav{
+    display:flex;
+    align-items:center;
+    gap:28px;
+}
+
+.right-nav div{
+    font-size:16px;
+    font-weight:500;
+    cursor:pointer;
+}
+
+.categories{
+    width:100%;
+    background:white;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    padding:18px 10px;
+    border-bottom:1px solid #ddd;
+}
+
+.category{
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.category:hover{
+    transform:translateY(-3px);
+}
+
+.category img{
+    width:42px;
+    margin-bottom:8px;
+}
+
+.category p{
+    font-size:14px;
+    font-weight:500;
+}
+
+.active{
+    border-bottom:4px solid #2874f0;
+    padding-bottom:10px;
+}
+
+.top-selection{
+    width:92%;
+    margin:28px auto;
+    background:#d9480f;
+    border-radius:24px;
+    padding:22px;
+}
+
+.top-selection-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.top-selection-title h1{
+    color:white;
+    font-size:38px;
+}
+
+.arrow{
+    width:45px;
+    height:45px;
+    background:white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.products{
+    display:flex;
+    gap:18px;
+}
+
+.card{
+    width:25%;
+    background:white;
+    border-radius:18px;
+    padding:15px;
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.card img{
+    width:100%;
+    height:230px;
+    object-fit:contain;
+}
+
+.card h2{
+    margin-top:12px;
+    font-size:24px;
+    font-weight:500;
+}
+
+.card p{
+    margin-top:8px;
+    font-size:24px;
+    font-weight:700;
+}
+
+.brands{
+    width:92%;
+    margin:auto;
+    margin-bottom:50px;
+}
+
+.brands h1{
+    margin-bottom:20px;
+    font-size:38px;
+}
+
+.brand-cards{
+    display:flex;
+    gap:20px;
+}
+
+.brand{
+    width:300px;
+    border-radius:18px;
+    overflow:hidden;
+    position:relative;
+    cursor:pointer;
+}
+
+.brand img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+}
+
+.ad{
+    position:absolute;
+    top:12px;
+    right:12px;
+    background:black;
+    color:white;
+    padding:5px 12px;
+    border-radius:8px;
+    font-size:13px;
+}
+
+.footer{
+    background:#172337;
+    color:white;
+    padding:50px 60px 20px;
+}
+
+.footer-top{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:40px;
+    border-bottom:1px solid rgba(255,255,255,0.2);
+    padding-bottom:35px;
+}
+
+.footer-box h3{
+    color:#878787;
+    margin-bottom:18px;
+    font-size:14px;
+    text-transform:uppercase;
+}
+
+.footer-box p{
+    margin-bottom:10px;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.footer-box p:hover{
+    text-decoration:underline;
+}
+
+.footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:22px;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.footer-bottom p{
+    font-size:14px;
+}
+
+.payment img{
+    width:320px;
+}
+
+@media(max-width:1100px){
+
+    .products{
+        flex-wrap:wrap;
+    }
+
+    .card{
+        width:48%;
+    }
+
+    .brand-cards{
+        flex-wrap:wrap;
+    }
+
+    .search-box{
+        display:none;
+    }
+}
+
+@media(max-width:700px){
+
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .categories{
+        flex-wrap:wrap;
+        gap:20px;
+    }
+
+    .card{
+        width:100%;
+    }
+
+    .brand{
+        width:100%;
+    }
+
+    .footer{
+        padding:40px 25px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="left-nav">
+
+        <div class="logo-card">
+            <img src="https://static-assets-web.flixcart.com/batman-returns/batman-returns/p/images/logo_lite-cbb357.png">
+            <h2>Flipkart</h2>
+        </div>
+
+        <div class="small-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2972/2972185.png">
+            <p>Minutes</p>
+        </div>
+
+        <div class="small-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/201/201623.png">
+            <p>Travel</p>
+        </div>
+
+    </div>
+
+    <div class="search-box">
+        <input type="text" placeholder="Search for Products, Brands and More">
+    </div>
+
+    <div class="right-nav">
+        <div>👤 Priyanshu</div>
+        <div>More ▼</div>
+        <div>🛒 Cart</div>
+    </div>
+
+</div>
+
+<div class="categories">
+
+    <div class="category active">
+        <img src="https://cdn-icons-png.flaticon.com/512/3081/3081559.png">
+        <p>For You</p>
+    </div>
+
+    <div class="category">
+        <img src="https://cdn-icons-png.flaticon.com/512/892/892458.png">
+        <p>Fashion</p>
+    </div>
+
+    <div class="category">
+        <img src="https://cdn-icons-png.flaticon.com/512/545/545245.png">
+        <p>Mobiles</p>
+    </div>
+
+    <div class="category">
+        <img src="https://cdn-icons-png.flaticon.com/512/1801/1801679.png">
+        <p>Beauty</p>
+    </div>
+
+    <div class="category">
+        <img src="https://cdn-icons-png.flaticon.com/512/1041/1041886.png">
+        <p>Electronics</p>
+    </div>
+
+    <div class="category">
+        <img src="https://cdn-icons-png.flaticon.com/512/69/69524.png">
+        <p>Home</p>
+    </div>
+
+    <div class="category">
+        <img src="https://cdn-icons-png.flaticon.com/512/3659/3659899.png">
+        <p>Appliances</p>
+    </div>
+
+    <div class="category">
+        <img src="https://cdn-icons-png.flaticon.com/512/3082/3082037.png">
+        <p>Toys</p>
+    </div>
+
+    <div class="category">
+        <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png">
+        <p>Food</p>
+    </div>
+
+    <div class="category">
+        <img src="https://cdn-icons-png.flaticon.com/512/741/741407.png">
+        <p>Auto</p>
+    </div>
+
+</div>
+
+<div class="top-selection">
+
+    <div class="top-selection-title">
+        <h1>Top Selection</h1>
+        <div class="arrow">➜</div>
+    </div>
+
+    <div class="products">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?q=80&w=1000&auto=format&fit=crop">
+            <h2>Gaming Laptops</h2>
+            <p>Special Offer</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?q=80&w=1000&auto=format&fit=crop">
+            <h2>Pillows</h2>
+            <p>New Collection</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1000&auto=format&fit=crop">
+            <h2>Philips Trimmers</h2>
+            <p>In Focus Now</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?q=80&w=1000&auto=format&fit=crop">
+            <h2>Mobile Speakers</h2>
+            <p>In Focus Now</p>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="brands">
+
+    <h1>Brands in Spotlight</h1>
+
+    <div class="brand-cards">
+
+        <div class="brand">
+            <span class="ad">AD</span>
+            <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?q=80&w=1000&auto=format&fit=crop">
+        </div>
+
+        <div class="brand">
+            <span class="ad">AD</span>
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000&auto=format&fit=crop">
+        </div>
+
+        <div class="brand">
+            <span class="ad">AD</span>
+            <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?q=80&w=1000&auto=format&fit=crop">
+        </div>
+
+    </div>
+
+</div>
+
+<div class="footer">
+
+    <div class="footer-top">
+
+        <div class="footer-box">
+            <h3>About</h3>
+            <p>Contact Us</p>
+            <p>About Us</p>
+            <p>Careers</p>
+            <p>Flipkart Stories</p>
+            <p>Press</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Help</h3>
+            <p>Payments</p>
+            <p>Shipping</p>
+            <p>Cancellation</p>
+            <p>Returns</p>
+            <p>FAQ</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Consumer Policy</h3>
+            <p>Terms Of Use</p>
+            <p>Security</p>
+            <p>Privacy</p>
+            <p>Sitemap</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Social</h3>
+            <p>Facebook</p>
+            <p>Twitter</p>
+            <p>YouTube</p>
+            <p>Instagram</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <p>© 2026 Flipkart By Priyanshu</p>
+
+        <div class="payment">
+            <img src="https://static-assets-web.flixcart.com/batman-returns/batman-returns/p/images/payment-method-c454fb.svg">
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
